@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Nunito', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    text-align: left;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fredoka One', cursive;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 inline-block cursor-pointer;
+  }
+  .btn-secondary {
+    @apply bg-secondary-500 hover:bg-secondary-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 inline-block cursor-pointer;
+  }
+  .btn-fun {
+    @apply bg-fun-orange hover:bg-orange-500 text-white font-bold py-3 px-6 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 inline-block cursor-pointer;
+  }
+  .btn-outline {
+    @apply border-2 border-primary-500 text-primary-600 hover:bg-primary-500 hover:text-white font-bold py-3 px-6 rounded-full transition-all duration-200 inline-block cursor-pointer;
+  }
+  .btn-ghost {
+    @apply text-gray-600 hover:text-primary-600 font-semibold py-2 px-4 rounded-full transition-all duration-200 hover:bg-primary-50 inline-block cursor-pointer;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden;
+  }
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-bold;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-display text-center mb-3;
+  }
+  .section-subtitle {
+    @apply text-lg text-gray-600 text-center mb-10 max-w-2xl mx-auto;
+  }
+  .input-field {
+    @apply w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:border-primary-400 transition-colors duration-200;
+  }
+  .label {
+    @apply block text-sm font-bold text-gray-700 mb-1;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ff2897, #8B5CF6, #0ca5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.confetti-bg {
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255, 40, 151, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(12, 165, 233, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.04) 0%, transparent 70%);
+}
+
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.25) 2px, transparent 2px);
+  background-size: 20px 20px;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ff93d3; border-radius: 4px; }
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-wiggle { animation: wiggle 1.5s ease-in-out infinite; }
+.animate-float { animation: float 3s ease-in-out infinite; }
